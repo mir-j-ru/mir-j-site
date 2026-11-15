@@ -10,23 +10,6 @@ body {
     box-sizing: border-box;
 }
 
-/* Строка для неоплаченных заказов */
-.unpaid {
-    background-color: #ffe6e6; /* Светло-красный фон */
-    color: #cc0000;            /* Темно-красный текст */
-}
-
-/* Строка для оплаченных заказов */
-.paid {
-    background-color: #e6ffe6; /* Светло-зеленый фон */
-    color: #006600;            /* Темно-зеленый текст */
-}
-
-/* Чтобы при наведении цвет не пропадал (если у вас есть hover) */
-.unpaid:hover {
-    background-color: #ffcccc;
-}
-
 .service {
     align-items: stretch;
     margin-bottom: 10px
@@ -217,6 +200,23 @@ h2 {
 .button-del:hover {
     background-color: #DC2626;
     color: white;
+}
+
+/* Строка для неоплаченных заказов */
+.unpaid {
+    background-color: #ffe6e6; /* Светло-красный фон */
+    color: #cc0000;            /* Темно-красный текст */
+}
+
+/* Строка для оплаченных заказов */
+.paid {
+    background-color: #e6ffe6; /* Светло-зеленый фон */
+    color: #006600;            /* Темно-зеленый текст */
+}
+
+/* Чтобы при наведении цвет не пропадал (если у вас есть hover) */
+.unpaid:hover {
+    background-color: #ffcccc;
 }
 
 .button-del {
