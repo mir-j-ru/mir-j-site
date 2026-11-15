@@ -19,19 +19,21 @@
             <a href="/add_komp/36863686" class="link"><button>добавить</button></a>
             <a href="/vichet/36863686" class="link"><button>вычет</button></a>
         </div>
+
+        <h1>{{ result }}</h1>
+
         <h1>вычет жалюзи</h1>:</h3>
         <form action="/vichet_func" method="post">
         <!-- ... ваши остальные поля (имя, телефон и т.д.) ... -->
-
         <label for="service">Выберите услугу:</label>
             <select name="service" id="service" required>
                 <option value="" disabled selected>-- Выберите вариант --</option>
                 <option value="vertical">ВЕРТИКАЛЬНЫЕ ЖАЛЮЗИ</option>
                 <option value="gorizont">ГОРИЗОНТАЛЬНЫЕ ЖАЛЮЗИ</option>
-                <option value="UNI">UNI</option>
-                <option value="gorizont">BENTHIN</option>
-                <option value="UNI">MINI L</option>
-                <option value="UNI">MINI R</option>
+                <option value="MINI">MINI</option>
+                <option value="BENTHIN">BENTHIN</option>
+                <option value="UNI L">UNI L</option>
+                <option value="UNI R">UNI R</option>
             </select>
             <input type="text" name="weight" placeholder="длинна" required>
             <input type="text" name="height" placeholder="высота" required>
