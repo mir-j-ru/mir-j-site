@@ -124,25 +124,39 @@ async def delete_order(
     except requests.exceptions.RequestException as e:
         return
 
-@app.get("/vichet_func", response_class=HTMLResponse)
+@app.post("/vichet_func", response_class=HTMLResponse)
 async def vichet_func(
     request: Request,
     weight: int = Form(...),
     height: int = Form(...),
     service: str = Form(...)
 ):
-    vichet_list = {'ВЕРТИКАЛЬНЫЕ ЖАЛЮЗИ' : "verdef", "ГОРИЗОНТАЛЬНЫЕ ЖАЛЮЗИ" : "gordef", "MINI": "defmini", "BENTHIN": "", "UNI R":"defuniR", "UNI L":"defuniL"}
+    vichet_list = {'vertical' : "verdef", "gorizont" : "gordef", "MINI": "defmini", "BENTHIN": "", "UNI R":"defuniR", "UNI L":"defuniL"}
     for item, value in vichet_list.items():
         if item == service:
-            vichet_for_server(value, height, weight, request)
+            result = vichet_for_server(value, height, weight, request)
+            return templates.TemplateResponse(request=request, name="vichet.html", context={"result": result})
 
 def vichet_for_server(service, height, weight, request):
     try:
-        response = requests.get(f"{SERVER_URL}/{service}?height={height}&weight={weight}")
+        result1 = ""
+        response = requests.get(f"{SERVER_URL}/{service}?height={height}&wight={weight}")
         if response.status_code == 200:
-            admin_panel(request)
+            try:
+                data = response.text.split(":")
+                result = data[1]
+                if data[0] == "error db":
+                    result1=f"{result}"
+                else:
+                    result1 = "успешное вычитание"
+            except:
+                result1="успешное вычитания"
+        print(result1)
+        return result1
     except requests.exceptions.RequestException as e:
+        print(e)
         return
+
 
 def admin_panel(request):
     try:
