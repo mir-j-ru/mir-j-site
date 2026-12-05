@@ -76,7 +76,7 @@ async def searching(request: Request, q: str = Form(default=""), auth: bool = De
             return "error"
 
 @app.post("/passord", response_class=HTMLResponse)
-async def password(request: Request, password: str = Form(...), auth: bool = Depends(verify_admin)):
+async def password(request: Request, password: str = Form(...)):
     hash_object = hashlib.sha256(password.encode('utf-8'))
     hex_dig = hash_object.hexdigest()
     if hex_dig == passwordhech:
