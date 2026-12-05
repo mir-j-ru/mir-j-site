@@ -57,23 +57,20 @@ async def search(request: Request, q: str = Form(default=""), auth: bool = Depen
 
 @app.post("/searching", response_class=HTMLResponse)
 async def searching(request: Request, q: str = Form(default=""), auth: bool = Depends(verify_admin)):
-    hash_object = hashlib.sha256(password.encode('utf-8'))
-    hex_dig = hash_object.hexdigest()
-    if hex_dig == passwordhech:
-        try:
-            response = requests.get(f"{SERVER_URL}/get_waregouse")
-            if response.status_code == 200:
-                result = []
-                for i in response.json():
-                    if q in i['Name'] or q in i['Category'] or q in i['Number']:
-                        result.append(i)
-                return templates.TemplateResponse(request=request, name="search.html",
-                                                  context={"result": result})
-            else:
-                return f"error: {response.status_code}"
-        except Exception as e:
-            print(f"{e}")
-            return "error"
+    try:
+        response = requests.get(f"{SERVER_URL}/get_waregouse")
+        if response.status_code == 200:
+            result = []
+            for i in response.json():
+                if q in i['Name'] or q in i['Category'] or q in i['Number']:
+                    result.append(i)
+            return templates.TemplateResponse(request=request, name="search.html",
+                                                context={"result": result})
+        else:
+            return f"error: {response.status_code}"
+    except Exception as e:
+        print(f"{e}")
+        return "error"
 
 @app.post("/passord", response_class=HTMLResponse)
 async def password(request: Request, password: str = Form(...)):
