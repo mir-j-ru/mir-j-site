@@ -48,7 +48,7 @@ async def search(request: Request, q: str = Form(default=""), auth: bool = Depen
             for i in response.json():
                 if q in i['Name'] or q in i['Category'] or q in i['Number']:
                     result.append(i)
-            return templates.TemplateResponse(request=request, name="test.html",
+            return templates.TemplateResponse(request=request, name="search.html",
                                                   context={"result": result})
         else:
             return f"error: {response.status_code}"
