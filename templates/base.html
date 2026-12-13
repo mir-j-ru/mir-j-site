@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}комплектация{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="services">
+            <a href="/all" class="link"><button>вся комплектация</button></a>
+            <a href="/gorizont" class="link"><button>горизонтальные</button></a>
+            <a href="/vertical" class="link"><button>веритикальные</button></a>
+            <a href="/mini" class="link"><button>mini</button></a>
+            <a href="/uni" class="link"><button>uni</button></a>
+            <a href="/benthin" class="link"><button>benthin</button></a>
+            <a href="/mg" class="link"><button>mg</button></a>
+            <a href="/search" class="link"><button>поиск</button></a>
+            <a href="/add_komp" class="link"><button>добавить</button></a>
+            <a href="/vichet" class="link"><button>вычет</button></a>
+        </div>
+        <main>
+            {% block content %}
+            <!-- Сюда дочерние шаблоны будут вставлять свой код -->
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>
