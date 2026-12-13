@@ -9,6 +9,7 @@ import hashlib
 from fastapi import FastAPI, Request, Form, Depends, HTTPException
 from fastapi.responses import RedirectResponse
 
+
 passwordhech = "75e80e0c695ba2a9724725871da2b470e177fd6f7210b555385f5c59524a40d3"
 
 SERVER_URL = "http://194.113.35.248/api"
@@ -47,7 +48,7 @@ async def search(request: Request, q: str = Form(default=""), auth: bool = Depen
             for i in response.json():
                 if q in i['Name'] or q in i['Category'] or q in i['Number']:
                     result.append(i)
-            return templates.TemplateResponse(request=request, name="search.html",
+            return templates.TemplateResponse(request=request, name="test.html",
                                                   context={"result": result})
         else:
             return f"error: {response.status_code}"
@@ -192,12 +193,30 @@ async def edit_form(
         response = requests.get(f"{SERVER_URL}/update?id={item_id}&quantity={amount}")
         if response.status_code == 200:
             print("umbulichkla")
-            return RedirectResponse(url=f"/all/36863686", status_code=303)
+            return RedirectResponse(url=f"/all", status_code=303)
         else:
             return f"error: {response.status_code}/{response.text}"
     except requests.exceptions.RequestException as e:
         print(e)
         return
+
+@app.post("/add_komp_def", response_class=HTMLResponse)
+async def edit_form(
+    request: Request,
+    name: str = Form(...), category: str = Form(...),number: str = Form(...),quantity: int = Form(...), auth: bool = Depends(verify_admin)
+):
+    try:
+        print("umbulichkla delau")
+        response = requests.get(f"{SERVER_URL}/add_warehouse?name={name}&category={category}&number={number}&quantity={quantity}")
+        if response.status_code == 200:
+            print("umbulichkla")
+            return RedirectResponse(url=f"/all", status_code=303)
+        else:
+            return f"error: {response.status_code}/{response.text}"
+    except requests.exceptions.RequestException as e:
+        print(e)
+        return
+
 
 def get_not_all(name, request):
     try:
