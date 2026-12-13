@@ -1,24 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>поиск</title>
-    <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-    <div class="card">
-        <div class="services">
-            <a href="/all" class="link"><button>вся комплектация</button></a>
-            <a href="/gorizont" class="link"><button>горизонтальные</button></a>
-            <a href="/vertical" class="link"><button>веритикальные</button></a>
-            <a href="/mini" class="link"><button>mini</button></a>
-            <a href="/uni" class="link"><button>uni</button></a>
-            <a href="/benthin" class="link"><button>benthin</button></a>
-            <a href="/mg" class="link"><button>mg</button></a>
-            <a href="/search" class="link"><button>поиск</button></a>
-            <a href="/add_komp" class="link"><button>добавить</button></a>
-            <a href="/vichet" class="link"><button>вычет</button></a>
-        </div>
+{% extends "base.html" %}
+
+{% block title %}поиск{% endblock %}
+
+{% block content %}
         <h1>поиск</h1>
 
         <form action="/searching" method="post">
@@ -63,5 +47,4 @@
                 <!-- Конец цикла -->
             </tbody>
         </table>
-    </div>
-</body>
+{% endblock %}
